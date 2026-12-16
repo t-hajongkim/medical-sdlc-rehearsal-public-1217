@@ -314,3 +314,14 @@
 - 저장소 API(`GET /repos/{owner}/{repo}`)에서 공개 범위와 `has_pages=false`를 확인합니다. 이때 `/pages`의 404만으로 중단하지 않습니다. 404 자체는 꺼짐의 증거가 아닙니다. 상태 미확인 또는 Pages 활성화 시 보류하고 설정은 바꾸지 않습니다. Public에서는 `main`의 `data/data-source.json`이 `data/demo/data-source.json` 제공본과 일치하고 데이터 선택 PR과 해당 요약표 PR이 모두 반영됐으면 Private 전환 없이 구축을 이어갑니다. 이름이나 `type`만으로 승인하지 않습니다.
 - Public에서는 Issue, PR, Actions 로그와 Artifact가 공개될 수 있습니다. 연구 내용은 공개 논문과 허용된 집계로 제한하고, 개별 영상, 행, 점수와 민감정보는 공개하거나 AI에 보내지 마세요. 기관 자료를 포함한 일반 실데이터, 외부 자료와 출처 미확인 자료는 Public에서 금지합니다. 별도 Private 저장소에서 출처와 사용 승인을 확인하고 Pages를 꺼 두세요.
 - Public 실행은 Pages가 꺼져 있고 `main`의 데이터 설명서가 제공본과 정확히 일치해야 합니다. 사람의 계획 승인과 결과 검토는 그대로 필요합니다.
+
+## 연구별 구축 합의 - 영상의학과 흉부 X선 촬영 방향 비교
+- 사용자 최종 승인: 2026-12-16, 종합 계획에 대해 "이 계획대로 조립해 주세요" 선택.
+- 데이터: 승인된 제공 데모의 흉부 X선 272장, 153명. AP 88장과 PA 184장을 비교하며 촬영 방향과 영상의 누락률은 0이다. 같은 사람의 반복 촬영이 포함될 수 있다.
+- 목적: 촬영 방향별 영상 건수와 DenseNet121의 18개 소견별 평균 점수를 살펴본다. 영상 2장 미만인 그룹에는 평균 점수를 표시하지 않는다.
+- 모델: `densenet121-res224-all`, GitHub Actions CPU. 사용자가 비상업 연구 실습과 모델 및 학습 자료 사용 조건을 확인했다. 가중치나 영상이 맞지 않으면 중단하며 다른 모델로 자동 대체하지 않는다.
+- 한계: 점수는 진단 확률이나 정확도가 아니다. 학습 자료와 데모가 겹칠 수 있고, 반복 촬영과 촬영 조건 차이 때문에 인과관계나 독립 성능을 판단할 수 없다. 자동 추출된 소견 라벨은 임상 정답이 아니다.
+- 검색: 영상의학과 기본 목록 Radiology, Radiology: Artificial Intelligence, European Radiology, Medical Image Analysis, MICCAI, IPMI, MIDL과 `chest radiograph`, `radiology`, `clinical validation`. 매일 09:00 KST (`0 0 * * *` UTC) 검색을 제안한다. 정시 완료는 보장하지 않는다.
+- 검색 근거는 운영자가 확인해 제공했으며 Cloud에서 원문에 직접 접근하지 못했다: https://www.rsna.org/journals, https://journals.myesr.org/eur-radiol/about/, https://shop.elsevier.com/journals/medical-image-analysis/1361-8415, https://conferences.miccai.org/2026/en/CALL-FOR-PAPERS.html, https://ipmi2025.org/scientific-program.html, https://2026.midl.io/call-for-papers.html, https://meshb.nlm.nih.gov/record/ui?name=Radiography,%20Thoracic.
+- 공개 논문과 승인된 데모 집계만 사용한다. 개별 영상, 행과 점수는 공개하거나 AI에 전송하지 않는다. Pages는 사용하지 않으며 사람이 결과를 반영한 뒤 공개 범위를 따르는 Artifact로 확인한다.
+- 구축 반영 후 논문 선택과 사전 조사를 거치며, 사람이 연구 계획을 반영한 뒤에만 본 분석을 시작한다. 코드 검사와 별도 AI 의견을 구분하고 최신 보고서는 사람이 검토한다.
