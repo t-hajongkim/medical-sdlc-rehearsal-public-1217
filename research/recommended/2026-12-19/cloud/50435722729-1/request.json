@@ -1,0 +1,171 @@
+{
+  "fixed_model": "DenseNet121",
+  "comparison_column": "view_position",
+  "columns": [
+    "findings_label",
+    "view_position"
+  ],
+  "papers": [
+    {
+      "id": "pubmed:42849298",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42849298/",
+      "title": "Med-REDUCE: Representation transfer and efficiency under resolution constraints.",
+      "year": 2027,
+      "abstract": "Vision foundation models achieve strong transfer performance but are typically evaluated at fixed spatial resolutions, leaving unclear how their representations degrade when input resolution is reduced, a common constraint in mobile clinical applications, telemedicine, and point-of-care devices. We present Med-REDUCE, a controlled framework that disentangles two axes of medical representation learning across dermatology, histopathology, and radiology: the resolution robustness of frozen foundation-model features and the parameter efficiency gained by distilling large teachers into compact students. Using linear probing across resolution ladders from 512 to 64 pixels (an 8× reduction in spatial scale), we evaluate three frozen teachers: a self-supervised DINOv3 (ViT-S/16, 21M parameters), a supervised ViT-B/16 (86M), and the medical vision-language encoder BiomedCLIP (86M), together with two distilled students (ResNet-50 and TinyViT-21M). All three teachers degrade gracefully, losing at most 0.043 domain-level AUROC from 512 to 64 pixels (0.007-0.043 across teachers and domains), although which domain degrades most steeply depends on the teacher. The smallest teacher, DINOv3, consistently achieves the strongest performance across the evaluated domains, showing that greater parameter count alone does not predict stronger frozen transfer. Under embedding distillation, the compact students match or exceed their teacher at full resolution in 39 of the 42 teacher-task-student combi",
+      "venue": "Medical image analysis"
+    },
+    {
+      "id": "pubmed:42743860",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42743860/",
+      "title": "A review of longitudinal radiology report generation: Dataset composition, methods, and performance evaluation.",
+      "year": 2027,
+      "abstract": "Chest X-ray imaging is a widely used diagnostic tool in modern medicine, and its high utilization creates substantial workloads for radiologists. To alleviate this burden, vision-language models are increasingly applied to automate Chest X-ray radiology report generation (CXR-RRG), aiming for clinically accurate descriptions while reducing manual effort. Conventional approaches, however, typically rely on single image, failing to capture the longitudinal context necessary for producing clinically faithful comparison statements. Recently, growing attention has been directed toward incorporating longitudinal data into CXR-RRG, enabling models to leverage historical studies in ways that mirror radiologists' diagnostic workflows. Nevertheless, existing surveys primarily address single image CXR-RRG and offer limited guidance for longitudinal settings, leaving researchers without a systematic framework for model design. To address this gap, this survey provides the first comprehensive review of longitudinal radiology report generation (LRRG). Specifically, we examine dataset construction strategies, report generation architectures alongside longitudinally tailored designs, and evaluation protocols encompassing both longitudinal-specific measures and widely used benchmarks. We further summarize LRRG methods' performance, alongside analyses of different ablation studies, which collectively highlight the critical role of longitudinal information and architectural design choices in im",
+      "venue": "Medical image analysis"
+    },
+    {
+      "id": "pubmed:42715717",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42715717/",
+      "title": "Lesion-aware visio-linguistic context regularization for radiology report generation.",
+      "year": 2027,
+      "abstract": "While Large Language Models (LLMs) have revolutionized image captioning, their direct application to radiology report generation (RRG) faces two key challenges: the semantic dilution of lesion features due to indiscriminate global image encoding, and the stylistic drift resulting from LLMs' lack of strict clinical constraints. In this paper, we propose a Lesion-Aware Visio-Linguistic Context (LAVIC) regularization architecture, which synergizes focal anatomical attention with report structural consistency. In the visual encoding phase, we first design an anatomy-prioritized feature amplification pipeline that leverages a chest mask as explicit visual context to amplify the signal-to-noise ratio of chest-specific regions, thereby guiding the encoder to prioritize lesion-relevant semantics over background artifacts. Subsequently, we devise an anatomy-prioritized feature enhancement module to refine the expressiveness of the extracted features by modeling the implicit contextual dependencies among them. In the linguistic decoding phase, we mitigate the domain gap using regularization through complementary linguistic contexts. By injecting retrieved entity-level terminologies and summary-level report templates, we establish structural guardrails that regularize the LLM to adhere to radiological conventions without the need for retraining. LAVIC demonstrates strong NLG performance across three benchmarks and consistent advantages on clinically oriented automatic metrics for MIMIC-",
+      "venue": "Medical image analysis"
+    },
+    {
+      "id": "pubmed:42701129",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42701129/",
+      "title": "Robot-assisted CT-guided interventions: Where are we now and where are we going?",
+      "year": 2027,
+      "abstract": "Computed tomography (CT)-guided interventions are central to interventional radiology (IR) but remain highly operator-dependent. Robotic assistance has been proposed to improve needle accuracy, reproducibility and radiation safety. While robotics are well established in surgery, their role in CT-guided IR remains evolving. This review synthesises current evidence, maps robotic CT-guided interventions onto the IDEAL framework for procedural innovation, and evaluates where these systems provide measurable clinical value. A narrative review was conducted according to established recommendations for high-quality narrative reviews and informed by SANRA principles. PubMed, Scopus and clinical trial registries were searched for studies evaluating robotic CT-guided percutaneous interventions. Evidence from preclinical, feasibility and comparative clinical studies was synthesised qualitatively and interpreted using the IDEAL framework. Preclinical studies consistently demonstrate improved targeting accuracy and fewer needle adjustments compared with freehand techniques. Clinical studies and systematic reviews support feasibility and safety across biopsy and ablation applications, with current clinical evidence concentrated in the liver, lung, kidney, and musculoskeletal system, particularly for long, oblique, and out-of-plane trajectories. Operator radiation exposure is frequently reduced, while procedure time and patient dose effects are variable. Most published studies correspond to",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:42613470",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42613470/",
+      "title": "Automatic extraction of structured information from brain MRI reports using an open-weight large language model.",
+      "year": 2027,
+      "abstract": "Automatic data extraction from free-text radiology reports enables large-scale research, but few studies assessed the performance of large language models (LLMs) on Dutch neuroradiology reports. We analyzed 947 brain MRI reports from a tertiary memory clinic (2016-2021), authored by consultant neuroradiologists. Trained medical students annotated thirty variables; 100 reports were double annotated to assess inter-rater reliability. We evaluated the performance of the open-weight LLM LLaMA 3.1 using different languages (Dutch vs English translation) and few-shot prompting with different example selection strategies. Performance was evaluated using balanced accuracy for categorical variables, accuracy and mean absolute error for counts, and text similarity for free text. Metrics were computed across 10 random splits of the 947 reports. LLaMA 3.1 demonstrated high zero-shot performance for visual rating scores (mean [95% CI]): medial temporal atrophy: 0.90 [0.77-1.00] on the left and 0.96 [0.94-0.99] on the right, Global Cortical Atrophy: 0.87 [0.83-0.91], and Fazekas: 0.94 [0.93-0.96]. Microbleed mentions were detected with 0.93 [0.92-0.95] accuracy, and infarct mentions with 0.82 [0.80-0.84]. Text similarity for lesion location reached 0.95 [0.95-0.96]. Performance was lower for numerical variables: 0.80 [0.78-0.82] for the number of microbleeds and 0.66 [0.63-0.68] for infarcts. English translation yielded comparable results. Few-shot prompting improved performance for numeri",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:42573780",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42573780/",
+      "title": "Letter to the Editor: Autonomous robotic thrombectomy should be considered a near-term frontier for AI-enabled interventional radiology.",
+      "year": 2027,
+      "abstract": "",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:43171026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43171026/",
+      "title": "ESR Essentials: Characterisation of renal masses-practice recommendations by the European Society of Urogenital Radiology.",
+      "year": 2026,
+      "abstract": "The widespread use of cross-sectional abdominal imaging has led to an increase in the detection of incidental renal masses, most of which are small and asymptomatic. The majority of incidentally detected renal lesions are cysts. The major challenge is identifying primary solid renal neoplasms, particularly renal cell carcinoma, which may exhibit aggressive biological behaviour. Early diagnosis of malignant lesions may enable nephron-sparing curative-intent treatment, but many incidentally detected renal masses are benign and therefore at risk of overtreatment. Conversely, failure to recognise biologically aggressive tumours may result in undertreatment. Accurate radiological characterisation is therefore essential to guide personalised patient management and avoid unnecessary interventions. This ESR Essentials article, developed by the Renal Imaging Working Group of the European Society of Urogenital Radiology (ESUR), provides a concise overview of the key principles for imaging assessment of renal masses, targeting general radiologists. It summarises protocols and indications for ultrasound, CT, and MRI, highlighting their respective strengths and limitations. Established and emerging classification systems, including the Bosniak classification, the clear-cell Likelihood Score (ccLS), and the Kidney Imaging Reporting and Data System (KI-RADS), are outlined. KEY POINTS: Most incidentally detected renal masses are small and asymptomatic; accurate imaging characterisation is es",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:43166331",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43166331/",
+      "title": "From learning to grounding: Waterjet Scale Probe framework for metric reconstruction in monocular endoscopy.",
+      "year": 2026,
+      "abstract": "Metric surgical scene reconstruction in monocular endoscopy is essential for anatomical measurement, lesion quantification, and surgical robot navigation, yet monocular vision remains inherently ambiguous in absolute scale. In this paper, we propose the Waterjet Scale Probe (WSP), a reliable physically grounded scale-recovery framework that turns the standard auxiliary waterjet of therapeutic endoscopes into a metric anchor, requiring no hardware modification or learned scale prior. To propagate this local metric anchor to unscaled monocular multi-view reconstructions, we further introduce Multi-view Spatial Consensus Aggregation (MSCA), which aggregates scale-aware spatial hypotheses, rejects geometrically inconsistent observations, and estimates global scale without explicit cross-view feature matching. Validation experiments covering waterjet stability, calibration, simulation, and phantom measurements confirm the physical reliability and practical deployability of the proposed method. In a prospective clinical validation, WSP achieves mean absolute errors against clinical references of 0.24, 0.61, and 0.29 mm for lesions of ≤5 mm, 6-10 mm, and >10 mm, respectively, with an intraclass correlation coefficient of 0.9917. It performs better than the evaluated comparison methods on this dataset. Bland-Altman analysis shows a bias of -0.15 mm and 95% limits of agreement from -1.17 to 0.87 mm, indicating close agreement with the clinical references. These results suggest that WS",
+      "venue": "Medical image analysis"
+    },
+    {
+      "id": "pubmed:43148345",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148345/",
+      "title": "Clinically admissible counterfactual decoding for hallucination-robust medical vision-language models.",
+      "year": 2026,
+      "abstract": "Hallucinations in medical vision-language models can appear as clinically fluent but image-unsupported statements, particularly when weak visual evidence is outweighed by learned textual or co-occurrence priors. Existing training-free contrastive decoding methods mitigate this problem by comparing token logits under perturbed visual inputs, but coarse visual corruptions may also remove subtle findings, device tips, or appearance cues needed for diagnosis. We present a clinically admissible extension of Proximity-Constrained Counterfactual Decoding (PCCD), a training-free decoding framework that treats visual counterfactuals as admissible interventions only when they preserve clinically relevant image semantics. At each step, candidate counterfactual views are screened by whole-image and diagnostic-region representation checks before their logits are used for contrastive decoding. PCCD combines a region-preserving context perturbation branch for existence and co-occurrence errors with a guarded latent-appearance branch for attribute and acquisition-related errors. When no admissible counterfactual is available, the contrastive term is removed and decoding falls back to the base model distribution for that step. We evaluate PCCD on radiology VQA, chest X-ray report generation, gastrointestinal endoscopy, and Med-POPE existence probing. The method improves clinically oriented metrics including GREEN-based AUC, QAAS, and RadGraph F1 without updating model weights. Additional anal",
+      "venue": "Medical image analysis"
+    },
+    {
+      "id": "pubmed:43137773",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43137773/",
+      "title": "Evaluation of fine-tuned open-weight large language models for report-level risk triage using the maximum TI-RADS category from free-text thyroid ultrasound reports.",
+      "year": 2026,
+      "abstract": "To evaluate the feasibility of fine-tuned open-weight large language models (LLMs) for report-level quality assurance using the maximum American College of Radiology Thyroid Imaging Reporting and Data System (TI-RADS) category extracted from free-text thyroid ultrasound reports. This retrospective study included thyroid US reports collected between January 2021 and December 2024. Three senior radiologists (> 15 years of experience) reviewed all US reports and assigned ACR TI-RADS categories. For reports containing multiple nodules, the reference output was defined as the highest TI-RADS category reported, and model evaluation was performed at the report level. Six open-weight LLMs were fine-tuned and compared with GPT-4.1 and Gemini-2.5-pro. Model performance was evaluated using accuracy and inter-rater agreement metrics. A total of 2073 thyroid US reports were analyzed. Among the fine-tuned open-weight LLMs, DeepSeek-R1-8B achieved the best overall performance in predicting the maximum TI-RADS category, with an accuracy of 0.72, followed by Gemma-2-9B (accuracy = 0.70) and BioMistral-7B (accuracy = 0.70). Most models demonstrated moderate to substantial agreement with the expert reference standard, with Gwet's AC1 ranging from 0.50 to 0.65. In comparison, proprietary models evaluated in a zero-shot setting achieved an accuracy of 0.64 (Gwet's AC1 0.56) for Gemini-2.5-pro and 0.44 (Gwet's AC1 0.30) for GPT-4.1. Fine-tuned open-weight LLMs demonstrated promising performance in",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:43198236",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43198236/",
+      "title": "Generating synthetic computed tomography for radiotherapy: SynthRAD2025 challenge report.",
+      "year": 2026,
+      "abstract": "Radiation therapy (RT) requires precise dose delivery to tumors while sparing surrounding healthy tissues over multiple fractions. Computed tomography (CT) is fundamental for treatment planning, providing the electron density necessary for accurate dose calculation. However, repeated CT acquisitions introduce additional radiation exposure and logistical burdens, particularly within adaptive radiotherapy workflows. While magnetic resonance imaging (MRI) offers superior soft-tissue contrast, it lacks electron density information. Conversely, cone-beam CT (CBCT) enables daily three-dimensional imaging at the treatment unit but requires correction for reliable dose calculation. Synthetic CT (sCT) generation addresses these limitations by converting MRI or CBCT into CT-equivalent images with accurate Hounsfield Unit (HU) values, enabling MRI-only RT and CBCT-based adaptive workflows. Building on the SynthRAD2023 framework, the SynthRAD2025 challenge benchmarked sCT generation methods on a significantly larger multi-center dataset. This cohort included 2362 patients from five European centers and covered three anatomically complex regions: head and neck, thorax, and abdomen. The challenge was divided into two tasks: MRI-to-CT (890 cases) and CBCT-to-CT (1472 cases). Evaluation of sCT included image similarity metrics (MAE, PSNR, MS-SSIM), automatic segmentation from sCT (Dice, HD95), and dosimetric accuracy derived from photon and proton treatment plans. The challenge attracted sub",
+      "venue": "Medical image analysis"
+    },
+    {
+      "id": "pubmed:42680937",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42680937/",
+      "title": "From digital bench to bedside: exaggerated risks, realistic expectations, and genuine challenges of medical AI.",
+      "year": 2026,
+      "abstract": "Artificial intelligence (AI) has become an increasingly prominent force in medicine, driven by rapid technical advances and a growing number of clinical applications. As the field matures, it now increasingly moves from experimental development toward a phase of broader implementation. However, debates surrounding medical AI are often shaped by exaggerated risks and overly optimistic expectations. This paper seeks to contribute to a more balanced and realistic discussion. Rather than framing AI as either an existential threat or a universal solution, we advocate for an open-minded, evidence-based understanding of AI as a tool to support healthcare and discuss current and emerging challenges related to clinical validation, human-AI interaction, bias and discrimination, education, agentic AI, and the development and maintenance of trust. KEY POINTS: Question Discussions about AI in medicine continue to be dominated by exaggerated risks and overly optimistic expectations. Findings We provide a more realistic evaluation of the current opportunities of AI in medicine and want to highlight some genuine challenges that lie ahead. Clinical relevance AI is here to stay in medicine. Focusing on real and present challenges, rather than being distracted by exaggerated risks, as well as responsible expectation management, will be key to its success.",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:42484896",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42484896/",
+      "title": "Reply to the Letter to the Editor: In-context learning in LLM-assisted radiology reporting: opportunities and risks.",
+      "year": 2026,
+      "abstract": "",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:42481821",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42481821/",
+      "title": "Demonstrating the real-world impact of an artificial intelligence tool in radiology: are we focusing our efforts in the proper direction?",
+      "year": 2026,
+      "abstract": "",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:42455349",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42455349/",
+      "title": "Beyond faster reporting: risk-aware implementation of large language models in radiology.",
+      "year": 2026,
+      "abstract": "",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:42448899",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42448899/",
+      "title": "Scientific evidence of commercial artificial intelligence products for pulmonary nodule assessment on CT scans: a systematic review.",
+      "year": 2026,
+      "abstract": "This systematic review evaluates the available evidence on the efficacy of commercially available AI-software applications for lung nodule assessment on CT scans. In adherence to PRISMA guidelines, a thorough search of electronic databases was conducted (January 2012-November 2024) to identify studies on CE-marked and/or FDA-cleared AI-based systems for evaluating pulmonary nodules on CT scans. Articles were systematically categorised using the Radiology AI Deployment and Assessment Rubric (RADAR) to assess the evolution of efficacy over time across various hierarchical levels. A total of 95 studies were included. Between 2012 and 2024, the number of studies increased from 14 in 2012-2017 to a total of 95 by 2024. The studies were categorised using the RADAR efficacy model. In the early period (2012-2017), most studies focused on lower efficacy levels, with Level-1 (technical efficacy) and Level-2 (diagnostic accuracy) dominating at 83.3%. During this period, AI applications were mainly focused on quantification (46.7%), while malignancy prediction was addressed in only 6.7% of studies. By 2024, Levels-3 (diagnostic thinking efficacy), 4 (therapeutic efficacy), and 5 (patient outcomes) accounted for over a third of all studies. Malignancy prediction further increased to 28.6%, and nodule characterisation emerged in 4.5% of studies. Despite advancements, research on patient outcomes and cost-effectiveness efficacy (Levels-5 and 6) remains limited. Also, all included studies de",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:43071113",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43071113/",
+      "title": "Proposed quantitative workflow for localization and characterization of parathyroid adenoma using dual-energy 4D CT.",
+      "year": 2026,
+      "abstract": "To construct an imaging workflow using 4D DECT for the localization and characterization of parathyroid adenomas. This IRB-approved, HIPAA-compliant retrospective study included patients who underwent DECT of the neck between June 1, 2023, and May 30, 2024, with pathology-confirmed parathyroid adenomas. A research fellow with 12 years of clinical radiology experience obtained attenuation of parathyroid adenoma, thyroid, lymph node on non-contrast, virtual non-contrast, 70 keV and 55 keV dual-energy CT, and iodine maps for arterial and venous phases. Two additional clinical fellows repeated the measurements to evaluate the interobserver variability. Conspicuity of the lesion was calculated by contrast-to-noise ratio of the parathyroid relative to the thyroid gland. Statistical analysis employed the Friedman test, Mann-Whitney U tests, one-way ANOVA, and ROC curves. The study included 40 patients (31 females; mean age 57.7 ± 13.4 years) with 55 confirmed parathyroid adenomas. The highest contrast-to-noise ratio was seen in arterial-phase iodine concentration (5.7; IQR: 3.5-9.6). Non-contrast (AUC: 0.91), using cutoff value < 54 HU, achieved 81.8 (71.8-91.8)% sensitivity and 95 (88.6-100)% specificity for differentiation of parathyroid from thyroid, and 55 keV arterial (AUC: 0.97), using cutoff value of > 150 HU on 55 keV arterial phase achieved 94.5 (88.4-100) % sensitivity and 90 (80.8-99.2) % specificity for differentiation of parathyroid from lymph node. Combining cutoff val",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:42998164",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42998164/",
+      "title": "Accuracy and reliability of privacy-compliant large language models for MRI protocol selection in radiological workflows.",
+      "year": 2026,
+      "abstract": "Accurate MRI protocolling is essential for diagnostic quality and workflow efficiency, yet manual protocol selection is time-consuming and variable. This study evaluated four contemporary open-weight large language models (LLMs) for MRI protocol and optional sequence selection from real-world clinical referrals. In this retrospective study, 1201 consecutive referral forms (mean age 58 ± 14 years; 646 men) were provided as unaltered text to each LLM, which selected an institutional protocol and optional sequences from predefined lists. A consensus of two board-certified radiologists served as reference. Performance was assessed at protocol and sequence levels using protocol accuracy and mean Jaccard index. Larger general-purpose models achieved the highest concordance with expert protocolling (GPT-OSS-120B: Jaccard 0.96, 95% CI: 0.96-0.97; accuracy 0.94, 0.93-0.95; Qwen-3-235B-A22B-Instruct-2507: Jaccard 0.96, 0.95-0.97; accuracy 0.94, 0.93-0.96), outperforming MedGemma-27B-Text-IT (Jaccard 0.85, 0.84-0.87; accuracy 0.79, 0.76-0.81) and Gemma-3-27B-IT (Jaccard 0.61, 0.59-0.63; accuracy 0.58, 0.55-0.60). Unacceptable protocol selections ranged from 70/1201 cases (5.8%) for GPT-OSS and 71/1201 (5.9%) for Qwen3 to 297/1201 (24.7%) for MedGemma and 820/1,201 (68.3%) for Gemma3. Among unacceptable cases, the most common error was anatomically correct but clinically suboptimal protocol selection (57.7-70.7%), followed by incorrect anatomical region (11.6-39.4%) and optional-sequence",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:42995280",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42995280/",
+      "title": "Evolving role of cryoablation and cryoneurolysis for interventional pain management.",
+      "year": 2026,
+      "abstract": "Despite advances in pain management, pain remains a major global health challenge in both oncological and non-oncological patients. Long-term pharmacological treatment is often restricted by insufficient therapeutic benefit and adverse events, highlighting the need for alternative approaches such as image-guided pain therapies. The idea of treating pain with cold has been recognized for centuries, and today cryotherapy has emerged as a valuable minimally invasive option for pain management. Cryoablation refers to the destruction of tissue with extreme cold and has an increasing role, especially in the treatment of benign (e.g., osteoid osteoma), malignant bone (i.e., metastases), and soft tissue tumors, either with a curative or palliative intent. Cryoneurolysis is a related but distinct application, focusing either on peripheral nerve modulation or nerve destruction. Cryoneurolysis may be highly effective for the treatment of acute or chronic pain, including sympathetic neurolysis in cancer and non-cancer-related pain syndromes. The general approach in patients with tumor-related pain depends on whether the lesion itself can be ablated or not. In non-oncologic patients, cryoneurolysis of the responsible nerve is typically performed following a positive response to a diagnostic nerve block. Potential indications for cryotherapy are constantly evolving; however, evidence, especially for cryoneurolysis, is still limited and based mostly on single-center case series and retrospe",
+      "venue": "European radiology"
+    },
+    {
+      "id": "pubmed:42993301",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42993301/",
+      "title": "CT and MRI in periprocedural transcatheter mitral valve replacement: expert recommendations by the European Society of Cardiovascular Radiology (ESCR) and the North American Society for Cardiovascular Imaging (NASCI).",
+      "year": 2026,
+      "abstract": "Transcatheter mitral valve replacement (TMVR) is a minimally invasive treatment option for symptomatic patients with severe mitral valve disease who are at high surgical risk or ineligible for open-heart surgery. The procedure has been associated with improved quality of life and functional status in selected patients and is increasingly recognized as a valuable therapeutic option in the management of complex mitral valve disorders. A multidisciplinary Heart Team is essential to ensure the clinical success of TMVR, and imaging specialists play a central role in the preprocedural assessment for patient and device selection, during the procedure, to guide and monitor the implantation, and after the procedure, for follow-up and for the correct diagnosis of short- or long-term complications. Echocardiography is required for initial diagnosis, for assessment of valve hemodynamics, intraprocedural guidance and monitoring. However, a multimodality approach including CT and/or MRI is frequently needed to correctly manage the phase of preprocedural planning and the diagnosis of complications. This consensus document, developed by a working group of experts from the European Society of Cardiovascular Radiology (ESCR) and the North American Society for Cardiovascular Imaging (NASCI), provides evidence-based recommendations for CT and cardiac MRI acquisition and post-processing in procedural planning and postprocedural evaluation in patients undergoing TMVR. Emphasis is placed on the tec",
+      "venue": "European radiology"
+    }
+  ],
+  "question_key": "촬영 방향 기준 검토"
+}
